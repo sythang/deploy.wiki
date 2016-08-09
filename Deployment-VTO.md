@@ -1,5 +1,4 @@
-``
-1. The first step is to install some dependencies for Ruby.
+##1. The first step is to install some dependencies for Ruby.
 
 
 `sudo apt-get update`
@@ -10,16 +9,22 @@
 2. The installation for rvm is pretty simple:
 
 `sudo apt-get install libgdbm-dev libncurses5-dev automake libtool bison libffi-dev`
+
 `gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3`
+
 `curl -sSL https://get.rvm.io | bash -s stable`
+
 `source ~/.rvm/scripts/rvm`
+
 `rvm install 2.2.2`
+
 `rvm use 2.2.2 --default`
+
 `ruby -v`
 
-3. — Install Apache
+##3. — Install Apache
 
-sudo apt-get install apache2
+`sudo apt-get install apache2`
 
 4. Install postgresql
 
