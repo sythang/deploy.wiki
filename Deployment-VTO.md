@@ -1,10 +1,9 @@
 ##1. The first step is to install some dependencies for Ruby.
 
-
-`sudo apt-get update`
-
-`sudo apt-get install git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev`
-
+```bash
+sudo apt-get update`
+sudo apt-get install git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev
+```
 
 ##2. The installation for rvm is pretty simple:
 
@@ -22,7 +21,7 @@
 
 `ruby -v`
 
-##3. — Install Apache
+##3. Install Apache
 
 `sudo apt-get install apache2`
 
