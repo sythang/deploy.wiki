@@ -59,7 +59,9 @@ sudo nano /etc/apt/sources.list.d/passenger.list
 
 Insert the following line to add the Passenger repository to the file:
 
+```
 deb https://oss-binaries.phusionpassenger.com/apt/passenger trusty main
+```
 Press CTRL+X to exit, type Y to save the file, and then press ENTER to confirm the file location.
 
 Change the owner and permissions for this file to restrict access to root:
