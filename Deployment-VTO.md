@@ -6,7 +6,7 @@
 `sudo apt-get install git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev`
 
 
-2. The installation for rvm is pretty simple:
+##2. The installation for rvm is pretty simple:
 
 `sudo apt-get install libgdbm-dev libncurses5-dev automake libtool bison libffi-dev`
 
@@ -26,30 +26,36 @@
 
 `sudo apt-get install apache2`
 
-4. Install postgresql
+##4. Install postgresql
 
-sudo apt-get update
-sudo apt-get install postgresql postgresql-contrib
-createdb vto_commerce_development;
-create user vto-user password 'Vt0_development';
-GRANT ALL PRIVILEGES ON DATABASE mydb TO vto-user;
+`sudo apt-get update`
 
+`sudo apt-get install postgresql postgresql-contrib`
 
-sudo -u postgres createdb vto_commerce_development --owner=vto_ecommerce
- sudo -u postgres createdb vto_commerce_dev --owner=vto_ecommerce
+`createdb vto_commerce_development;`
 
- create role vto_development_user with createdb login password 'Vt0Development';
+`create user vto-user password 'Vt0_development';`
 
+`GRANT ALL PRIVILEGES ON DATABASE mydb TO vto-user;`
 
-CREATE USER vto_user WITH PASSWORD 'Vt0_development';
-GRANT ALL PRIVILEGES ON DATABASE "vto_commerce_development" to vto_user;
-5. Install Passenger
+`sudo -u postgres createdb vto_commerce_development --owner=vto_ecommerce`
+
+`sudo -u postgres createdb vto_commerce_dev --owner=vto_ecommerce`
+
+` create role vto_development_user with createdb login password 'Vt0Development';`
+
+`CREATE USER vto_user WITH PASSWORD 'Vt0_development';`
+
+`GRANT ALL PRIVILEGES ON DATABASE "vto_commerce_development" to vto_user;`
+
+##5. Install Passenger
 First, install the PGP key for the repository server:
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 561F9B9CAC40B2F7
 
 Create an APT source file:
 
-sudo nano /etc/apt/sources.list.d/passenger.list
+`sudo nano /etc/apt/sources.list.d/passenger.list`
+
 Insert the following line to add the Passenger repository to the file:
 
 deb https://oss-binaries.phusionpassenger.com/apt/passenger trusty main
@@ -57,8 +63,9 @@ Press CTRL+X to exit, type Y to save the file, and then press ENTER to confirm t
 
 Change the owner and permissions for this file to restrict access to root:
 
-sudo chown root: /etc/apt/sources.list.d/passenger.list
-sudo chmod 600 /etc/apt/sources.list.d/passenger.list
+`sudo chown root: /etc/apt/sources.list.d/passenger.list`
+
+`sudo chmod 600 /etc/apt/sources.list.d/passenger.list`
 Update the APT cache:
 
 sudo apt-get update
