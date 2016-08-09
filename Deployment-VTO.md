@@ -22,38 +22,40 @@ rvm use 2.2.2 --default
 ruby -v
 ```
 ##3. Install Apache
-
-`sudo apt-get install apache2`
+```
+sudo apt-get install apache2
+```
 
 ##4. Install postgresql
+```
+sudo apt-get update
 
-`sudo apt-get update`
+sudo apt-get install postgresql postgresql-contrib
 
-`sudo apt-get install postgresql postgresql-contrib`
+createdb vto_commerce_development;
 
-`createdb vto_commerce_development;`
+create user vto-user password 'Vt0_development';
 
-`create user vto-user password 'Vt0_development';`
+GRANT ALL PRIVILEGES ON DATABASE mydb TO vto-user;
 
-`GRANT ALL PRIVILEGES ON DATABASE mydb TO vto-user;`
+sudo -u postgres createdb vto_commerce_development --owner=vto_ecommerce
 
-`sudo -u postgres createdb vto_commerce_development --owner=vto_ecommerce`
+sudo -u postgres createdb vto_commerce_dev --owner=vto_ecommerce
 
-`sudo -u postgres createdb vto_commerce_dev --owner=vto_ecommerce`
+create role vto_development_user with createdb login password 'Vt0Development';
 
-` create role vto_development_user with createdb login password 'Vt0Development';`
+CREATE USER vto_user WITH PASSWORD 'Vt0_development';
 
-`CREATE USER vto_user WITH PASSWORD 'Vt0_development';`
-
-`GRANT ALL PRIVILEGES ON DATABASE "vto_commerce_development" to vto_user;`
-
+GRANT ALL PRIVILEGES ON DATABASE "vto_commerce_development" to vto_user;
+```
 ##5. Install Passenger
 First, install the PGP key for the repository server:
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 561F9B9CAC40B2F7
 
 Create an APT source file:
-
-`sudo nano /etc/apt/sources.list.d/passenger.list`
+```
+sudo nano /etc/apt/sources.list.d/passenger.list
+```
 
 Insert the following line to add the Passenger repository to the file:
 
@@ -62,19 +64,29 @@ Press CTRL+X to exit, type Y to save the file, and then press ENTER to confirm t
 
 Change the owner and permissions for this file to restrict access to root:
 
-`sudo chown root: /etc/apt/sources.list.d/passenger.list`
+```
+sudo chown root: /etc/apt/sources.list.d/passenger.list
 
-`sudo chmod 600 /etc/apt/sources.list.d/passenger.list`
+sudo chmod 600 /etc/apt/sources.list.d/passenger.list
+```
 Update the APT cache:
 
+```
 sudo apt-get update
+```
 Finally, install Passenger:
 
+```
 sudo apt-get install libapache2-mod-passenger
+```
 Make sure the Passenger Apache module; it maybe enabled already:
 
+```
 sudo a2enmod passenger
+```
 Restart Apache:
 
+```
 sudo service apache2 restart
+```
 This step will overwrite our Ruby version to an older one. To resolve this, simply remove the incorrect Ruby location and create a new symlink to the correct Ruby binary file:
