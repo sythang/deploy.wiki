@@ -50,7 +50,7 @@ GRANT ALL PRIVILEGES ON DATABASE "vto_commerce_development" to vto_user;
 ```
 ##5. Install Passenger
 First, install the PGP key for the repository server:
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 561F9B9CAC40B2F7
+```sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 561F9B9CAC40B2F7```
 
 Create an APT source file:
 ```
