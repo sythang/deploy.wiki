@@ -86,6 +86,12 @@ Make sure the Passenger Apache module; it maybe enabled already:
 ```
 sudo a2enmod passenger
 ```
+Install imagemagick
+```
+apt-get install imagemagick
+apt-get install libmagick9-dev
+gem install rmagick
+```
 Restart Apache:
 
 ```
