@@ -48,7 +48,14 @@ CREATE USER vto_user WITH PASSWORD 'Vt0_development';
 
 GRANT ALL PRIVILEGES ON DATABASE "vto_commerce_development" to vto_user;
 ```
-##5. Install Passenger
+
+##5. Install imagemagick
+```
+apt-get install imagemagick
+apt-get install libmagick9-dev
+gem install rmagick
+```
+##6. Install Passenger
 First, install the PGP key for the repository server:
 ```sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 561F9B9CAC40B2F7```
 
@@ -85,12 +92,6 @@ Make sure the Passenger Apache module; it maybe enabled already:
 
 ```
 sudo a2enmod passenger
-```
-Install imagemagick
-```
-apt-get install imagemagick
-apt-get install libmagick9-dev
-gem install rmagick
 ```
 Restart Apache:
 
