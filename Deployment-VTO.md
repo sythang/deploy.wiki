@@ -49,6 +49,10 @@ CREATE USER vto_user WITH PASSWORD 'Vt0_development';
 GRANT ALL PRIVILEGES ON DATABASE "vto_commerce_development" to vto_user;
 ```
 
+```
+sudo su - postgres psql
+create role rolename with createdb login password 'password';
+```
 ##5. Install imagemagick
 ```
 apt-get install imagemagick
