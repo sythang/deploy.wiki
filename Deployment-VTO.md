@@ -50,7 +50,8 @@ GRANT ALL PRIVILEGES ON DATABASE "vto_commerce_development" to vto_user;
 ```
 
 ```
-sudo su - postgres psql
+sudo su - postgres
+psql
 create role rolename with createdb login password 'password';
 ```
 ##5. Install imagemagick
